@@ -1,142 +1,159 @@
 # HD2 Audio Maker
 
-**《绝地潜兵 2》音效 mod 制作台** —— 把游戏里全部音频摊开成一张能搜、能听、能换、能一键打成 mod 的桌子。
+**《绝地潜兵 2》音效 mod 制作台 · 正式版**
 
-> Helldivers 2 audio mod workbench: full audio index, scene-based music replacement, one-click patch packaging.
-> Built on top of [hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder)'s Wwise bank engine.
+把游戏里的全部音频摊开成一张能搜、能听、能换、能一键打成 mod 的桌子。
+
+> Helldivers 2 audio mod workbench: searchable audio index, grouped dialogue, faction music, one-click mod packaging.
 
 [![release](https://img.shields.io/github/v/release/nixiangshizhen/HD2-Audio-Maker?color=blue)](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/latest)
+[![version](https://img.shields.io/badge/正式版-v1.1.0-2ea44f)](#下载)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078d4)](#环境要求)
 [![license](https://img.shields.io/badge/license-see%20NOTICE-lightgrey)](NOTICE.md)
 
-![台词列表](docs/screenshots/01-lines.png)
+![正式版浅色主界面：搜索“秃鹫”并按语音包分组显示结果](docs/screenshots/01-light-search-vulture.png)
 
----
-
-## 它是什么
-
-游戏里的音频分散在 401 个 Wwise 包里：同一个音源被多个包重复引用，文件名是纯数字 ID，没有任何可读线索。
-这个工具做了三件事：
-
-1. **扫一遍就全有了** —— 401 包 / 456 bank / **145,631 条音频（约 125 小时）**，按「语言 → 用途 → 分类 → 音频包」四层下钻，敌人按族/单位细分，武器按枪械类别归类并显示中文枪名。
-2. **每句话都有字** —— 8,385 条中文台词离线识别好随包发布，直接看这句说了什么；搜索框同时搜包名和台词。
-3. **改完真的会响** —— 一段音乐在游戏里常被 **5～6 个包同时引用**，只改一个包等于没改（进游戏没声音）。打包时会算出全部引用包一次写进去。
-
-## 核心能力
-
-| 级别 | 能力 |
-|---|---|
-| **主线** | 全量音频索引（145,631 条 / 125 小时）· 每句台词带中文文本 · 一键打包成一对 patch（含全引用打包） |
-| **进阶** | 音乐按「场景」替换（79 个场景 / 13 组，带循环段标签）· 直接导入别人做好的 mod（`.patch_0` / zip / 7z / rar）· 视频过场替换（183 条，mp4 → bk2）· 拖拽替换 + 批量装填 · 内置解码引擎（不需要 ffmpeg） |
-| **点缀** | 启动自动检查更新 · 开屏公告 · 安装版/便携版 · 自检（`--selftest`）· 打包洁净闸门 |
-
-### 音乐按场景换
-
-![音乐场景](docs/screenshots/02-music-scenes.png)
-
-79 个场景（舰桥 / 星图 / 跃迁 / 降落 / 鹈鹕 / 战备界面 …）来自社区对照表，每条标了用途、是否循环段、风险等级。
-点一个场景就看到它对应的那段原音频，拖音频进去或右键粘贴即可。
-
-### 直接导入别人的 mod
-
-![导入 patch](docs/screenshots/03-import-patch.png)
-
-拖进一个 `.patch_0`（或压缩包），列出它替换了哪些 source、各自原长/新长与偏差，勾选后导入到工程继续改。
-
-### 开屏公告与在线更新
-
-<p>
-<img src="docs/screenshots/04-whatsnew.png" width="49%">
-<img src="docs/screenshots/05-update-dialog.png" width="49%">
-</p>
-
-启动时后台静默检查更新；发现新版本才弹窗（附本版公告与「下载新版本」）；连续失败 3 次才提醒一次，并给出手动下载源。
+*正式版浅色主界面：搜索「秃鹫」时，左侧保留完整分类树，中栏按语音包分组展开台词命中；截图来自 v1.1.0 实际运行界面。*
 
 ## 下载
 
-到 [Releases](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/latest) 下载：
+当前正式版本为 **v1.1.0**，请到 [GitHub Releases](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/latest) 下载：
 
-| 文件 | 用途 |
+| 文件 | 说明 | 大小 | SHA-256 |
+|---|---|---|---|
+| `HD2AudioMaker-portable-1.1.0.zip` | 正式版便携包（解压即用） | 85,189,298 B（81.2 MB） | `A13E32D080AC9EAD67FBB4E18330C223A2278F7A09ED741826669BF3C93EE15A` |
+
+需要 Windows 10/11 x64。
+
+**其他下载渠道：**
+
+- 阿里云 OSS 直链：<https://hd2am-mod.oss-cn-beijing.aliyuncs.com/HD2AudioMaker-portable-1.1.0.zip>
+- 夸克云盘（备用）：<https://pan.quark.cn/s/3a87b9c3196b>（提取码：`nCCR`）
+
+> v1.1.0 仅提供便携包，不再提供安装器。升级时解压到新目录即可，请保留你自己的 `projects\`、`exports\`、`data\notes.sqlite` 与 `data\settings.json`。
+>
+> 首次启动会自动建立音频索引；打包 mod 需要本机安装 Wwise 2025.1.x。完整步骤见下方「快速开始」与 [v1.1.0 发布说明](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/tag/v1.1.0)。
+
+## 功能亮点
+
+| 能力 | 说明 |
 |---|---|
-| `HD2AudioMaker-Setup-<版本>.exe` | 安装版（用户级安装，不需要管理员，注册到「已安装的应用」） |
-| `HD2AudioMaker-portable-<版本>.zip` | 便携版（解压即用，不写注册表；整个文件夹拷走即带走全部数据） |
+| **全量索引与分类** | 将游戏音频按「音效分类 → 类别 → 音频包」整理，支持音效、台词、任务音乐、场景音乐与视频。 |
+| **搜索与分组** | 可搜包名、台词与 source id，也支持中文名、英文代号与别名（如「`P-69否决`」）；搜索结果按原分类/语音包分组展示，左栏保持完整分类树并定位高亮。 |
+| **能看懂的台词库** | 台词离线识别并随包提供；v1.1.0 补齐「湮灭之翼」空中支援飞行员**秃鹫一号（Buzzard 1）**中/英/日/葡四语各 151 条、共 **604 条**中文台词，并补全 5 个秃鹫非语音战略配备音效。 |
+| **任务音乐三阵营分类** | 去除同源阵营容器重复显示，将「音乐 · 任务音乐」拆为**虫族音乐（244）**、**机器人音乐（164）**、**光能者音乐（95）**、**通用 / 未标注（282）**；替换或静音时自动写入全部引用包。 |
+| **场景音乐与视频** | 音乐可按场景定位原音频并拖入替换；支持视频过场替换（mp4 → bk2）及导入已有 mod 继续编辑。 |
+| **流畅的替换与试听** | 拖拽/批量替换、原音与新音频波形对比、空格 A/B 试听；**一键静音**对已替换与未替换条目都生效，试听入口同步遵守静音设置。 |
+| **一键打包 mod** | 自动计算 `source_id` 对应的全部引用包并写入同一 patch，同一素材只转码一次；修复打包兼容性，支持多版本打包格式。 |
+| **深色 / 浅色双主题** | 设置页顶部太阳/月亮开关即时预览、取消回滚、记住偏好；工具栏与设置页文案同步更新。 |
+| **备注与词表** | `F2` 可编辑台词、备注和标签；支持「备注分享」导出/导入与三种冲突处理。武器名、别名、音乐场景名由线上对照表 v3（198 条）热更新，离线回退内置词表。 |
+| **自动重建索引与更新** | 游戏更新后首次启动自动后台重建索引并先校验再换入；启动时检查版本更新，扫描期间可继续搜索与编辑。 |
 
-每个 Release 的正文里都写了该版本两个文件的 SHA-256，下载后可校验。
+## 界面预览
+
+### 深色主题 · 任务音乐三阵营分类
+
+![正式版深色主界面：任务音乐三阵营独立分类与虫族音乐条目](docs/screenshots/02-dark-music-factions.png)
+
+*深色主题下的「音乐 · 任务音乐」，左侧直接列出虫族 / 机器人 / 光能者 / 通用未标注分类及数量；选中阵营后中栏列出其唯一音频与用途。*
+
+### 设置页 · 太阳 / 月亮主题开关
+
+![正式版设置页：太阳与月亮组成的主题切换开关](docs/screenshots/03-light-settings-theme.png)
+
+*设置页顶部的太阳/月亮滑块：点一下立即预览深色或浅色主题，点「保存」后记住选择，点「取消」恢复原主题。*
+
+## v1.1.0 更新
+
+> 本版为全新架构的**正式版**，并合并了原 `1.1.0` / `1.1.1` / `1.1.2` 的全部功能与修复。旧版已停止更新，仅作归档。
+
+### 新增功能
+
+- **自动重建索引**：《绝地潜兵 2》更新后首次打开软件会自动在后台重建音频索引，并弹窗报告新增的音频与音频包（依据 Steam 更新日期与数据目录指纹判断）；扫描期间可照常搜索与编辑。新索引先写临时文件，校验正常才换入，旧库备份为 `catalog.sqlite.bak`。
+- **线上对照表**：武器名、别名、音乐场景名独立于软件版本热更新，随游戏 build 同步（同一版本只拉取一次）；设置页可查看版本、条数、更新日期并手动刷新。支持无空格中文名、英文代号与别名搜索（如「`P-69否决`」）。
+- **搜索改版**：搜索结果仅在中栏按原分类分组展示（武器/音效只列音频库按钮，台词按潜兵号/语音包分组展开），左栏保持完整分类树并自动定位高亮。
+- **一键静音替换**：「静音」按钮紧贴增益输入框右侧（在「应用」前），支持**已替换条目与未替换原版条目**一键静音/取消静音；打包按原音频时长输出等长无声，取消静音即恢复。
+- **8.0 新语音与新内容分类**：
+  - 补全 8.0「湮灭之翼」空中支援飞行员「**秃鹫一号（Buzzard 1）**」中/英/日/葡四语各 151 条（共 **604 条**）逐条校对中文台词。
+  - 补全 **5 个秃鹫非语音战略配备音效**（`Buzzard Napalm Barrage`、`Buzzard 200kg Bombing Run`、`Buzzard Nuke`、`Buzzard Heavy Strafing Run`、`Buzzard Carpet Shared (Smoke / Gas / 500kg)`）归入「音效 · 战略配备」。
+  - 补齐《沙丘》联动武器及 8.0 机器人新单位的中文名与分类。
+- **任务音乐三阵营独立分类**：去除「音乐 · 任务音乐」中 4 个同源阵营容器造成的重复显示与 0 条空包，依据社区音乐资料拆分为 4 个独立分类：**虫族音乐（244）**、**机器人音乐（164）**、**光能者音乐（95）**、**通用 / 未标注（282）**。
+- **正式版界面与备注分享**：
+  - 新增深色 / 浅色双态主题热切换（设置页顶部 84×42 太阳/月亮滑块开关，即时淡出预览、取消回滚、记住偏好）并重排设置页顶部区块。
+  - 工具栏「语言」改为「音效分类」、「无语言（音效/音乐）」改为「音效及音乐」。
+  - 新增手写「**备注分享**」导出/导入（冲突提供「是 / 否 / 取消」三种处理方式）。
+  - 继承成套标注（用途列与筛选、部件标签前缀、「⛔ 别动」红字警示与打包前二次确认、F2 标签勾选与自定义）。
+- **性能与缓存管理**：音频解码与波形计算改为后台单飞异步执行并防抖；音效包缓存改为按字节预算 LRU（默认 `256 MB`，设置页可选 `256 / 512 / 1024 MB`）；统一缓存上限（自包含目录 `700 MB` / 外置 `300 MB`），正常退出自动清理试听/波形/探测临时缓存并保留 Wwise 工程。
+
+### Bug 修复
+
+- **静音显示与试听修正（合并原 1.1.1 / 1.1.2）**：静音图标前置到条目名称/台词最前并保持红色带斜杠喇叭（选中仍清晰可见，搜索结果同步，状态列显示「已静音」）；「取消静音」按钮完整显示不截字；软件内全部试听入口（原音、新音、双击、空格 A/B 自动轮播、波形点击）均遵守静音设置，点静音立刻停播。
+- **清空搜索残留修复**：清空搜索后中栏不再残留上一轮搜索行、搜索列头与原音波形，正确恢复空态。
+- **武器分类与译名修复**：修复 `AMW-20 Apex`、`DI-2 Shield Piercer`、`BOM-30 Stone Burner` 三把新武器误归「战略配备」以及 `P-11 治疗剂手枪` 误归语音的问题；补齐 7 个武器中文名（词表更新至 **v3 / 198 条**），并确保后续重建索引/重分类保留别名子类与代号。
+- **任务音乐打包漏写修复**：修复部分阵营任务音乐包（如 Bug / Bug Hive）在引用表中缺失导致替换/静音打包可能漏写的问题，确保改动自动写入全部引用包。
+- **打包兼容性修复**：修复单版本打包写入空 `Options` 与非 UUID 标识导致 HD2Arsenal / teutinsa mod 管理器无法识别的问题，并恢复多版本打包格式（勾选 / 版本名 / mod 图标 / 根 `manifest.json` 累积）。
+- **核心链路修复**：修复列表编号列错位、点选条目后波形不加载、视频替换与模板骨架导出异常，以及转换期间切换工程写错目标等问题。
+
+完整发布说明见 [v1.1.0 Release](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/tag/v1.1.0)。
 
 ## 快速开始
 
-1. 启动 → **第一次**会扫一遍游戏音频建索引（约 1 分钟，只需一次）。
-2. 左侧选 **语言 → 分类 → 音频包**，中间列出这个包里每一条音频。
-3. 把 `wav/mp3/ogg/flac/m4a` 拖到中间某一行 → 这一行变成「已替换」；右键可复制/粘贴替换、`Ctrl+左键`多选后批量粘贴。
-4. 双击试听原音，`空格` 在原音/新音之间切（最快确认对味的方式）；底部波形条并排对比，时长差过大有颜色提示。
-5. 点 **打包成 mod** → 得到一对 `patch_0` + `.patch_0.stream`（也可导出成 zip），丢给 mod 管理器使用。
+1. 下载 `HD2AudioMaker-portable-1.1.0.zip` 并解压，双击目录里的 `HD2AudioMaker.exe`（建议不要放在带系统权限限制的盘符根目录或中文超长路径下）。
+2. **首次启动**会自动扫描游戏目录并建立音频索引（约 1 分钟，只需一次）；若未自动找到游戏，可在「设置」里指定《绝地潜兵 2》的 `data` 文件夹。
+3. 在左上角「**音效分类**」选择语言或「音效及音乐」，再到左侧分类树选择类别与音频包，中栏会列出这个包里的每条音频。
+4. 在搜索框输入包名、台词或 source id；也可以直接搜索中文名、英文代号或别名。搜索结果会按分类/语音包分组，左栏保留完整分类树。
+5. 把 `wav / mp3 / ogg / flac / m4a` 拖到中栏某一行即可替换；右键可复制/粘贴，`Ctrl+左键`多选后可批量粘贴，也可以用「批量装填」。
+6. 双击试听原音，按`空格`在原音/新音间 A/B 切换；底部波形并排对比时长差异。选中条目后点「静音」可直接生成等长静音，再点一次恢复。
+7. 点「**打包成 mod**」生成 patch（也可导出为 zip）。打包需要本机安装 Wwise 2025.1.x。
+
+## 安装、升级与卸载
+
+- **安装**：解压便携包，运行 `HD2AudioMaker.exe`。不需要管理员权限，不写注册表，也不创建快捷方式。
+- **升级**：把新正式版解压到新目录并保留原有 `projects\`、`exports\`、`data\notes.sqlite` 与 `data\settings.json`，再按需复制过去。
+- **卸载**：删除整个程序文件夹即可。游戏本体不会受影响。
 
 ## 环境要求
 
 - **Windows 10 / 11 x64**
-- **正版《绝地潜兵 2》**（Steam），程序会自动从注册表/libraryfolders 里找游戏目录，也可在「设置」里手动指定
-- **Wwise 2025.1.x**：只有「打包成 mod」需要（要把音频压成 Wwise Vorbis）。没安装时打包按钮会置灰并给出下载页，其它功能不受影响
-- 不需要 Python、不需要 ffmpeg —— 解码引擎与解压组件随包发布
+- **正版《绝地潜兵 2》**（Steam）：程序会尝试自动定位游戏目录，也可在「设置」里手动指定
+- **Wwise 2025.1.x**：只有「打包成 mod」需要（AudioKinetic 官网可免费下载 Authoring）；未安装时打包按钮会置灰并给出下载页，其它功能不受影响
+- 不需要单独安装 Python、ffmpeg 或 7-Zip：运行时、解码引擎与解压组件随便携包提供
 
-## 打包原理（为什么有时 patch 很大）
+## 设置与数据
 
-Wwise 的 `AudioSource.resource_id = murmur64("content/audio/<source_id>")`。
-一段音乐常常挂在 5～6 个 bank 上（舰桥/任务/虫族/光能者…各一份），每个 bank 各自内嵌音频。
-只要有一个包没同步，游戏就可能从旧包播放 → 「改了没声音」。
+- 设置保存在程序目录的 `data\settings.json`；可以指定游戏目录、默认导出目录、主题、缓存预算及备注分享。
+- 自己的工程在 `projects\`，默认导出在 `exports\`。手写备注保存在 `data\notes.sqlite`，不会被随包台词或线上词表覆盖。
+- 深色/浅色主题在「设置」顶部切换；音频解码与波形计算在后台异步执行，界面保持可操作。
+- 联网只用于检查版本更新与获取线上对照表；离线时自动回退随包内置的 v3 词表。
 
-所以打包时会：
+## 杀软误报与文件校验
 
-1. 由 `source_id` 反算 `resource_id`，查出**所有**引用它的 bank 与 archive；
-2. 把它们全部写进同一个 patch；
-3. 对同一素材只转码一次、只写一份数据。
+正式版便携包是 PyInstaller 打包的未签名可执行程序，没有代码签名；个别杀毒软件可能因「未签名 + 内嵌解释器」产生启发式误报。建议只从 [GitHub Releases](https://github.com/nixiangshizhen/HD2-Audio-Maker/releases/latest) 或上方官方 OSS 直链下载，并核对 SHA-256：
 
-代价是音乐类 patch 会变大（6 个 bank 各带一份音频，一首曲子约 100 MB）；好处是进游戏一定生效。
+`A13E32D080AC9EAD67FBB4E18330C223A2278F7A09ED741826669BF3C93EE15A`
+
+程序只读写自己的程序目录和用户指定的导出目录，不会改动游戏本体；卸载删除程序目录即可。
 
 ## 已知限制
 
-- **只能替换已有音频，不能新增音源**（游戏没有的条目无法凭空创建）。
-- 音乐/视频 patch 体积较大（媒体内嵌在 bank 里）。
-- 台词是 ASR 自动识别，个别句子可能有错字；用 `F2` 可以自己改，改完保存在本地。
-- 游戏大版本更新后建议在「设置」里重建一次索引。
-
-## 杀软误报（先看这里）
-
-程序用 PyInstaller 打包、没有代码签名，个别杀软（尤其 BitDefender 引擎家族的 ALyac / Arcabit / Emsisoft / eScan / GData / VIPRE）会报
-`Gen:Variant.Giant.Tedy` / `Trojan.Giant.Tedy` 之类的名字 —— 这是「未签名 + 内嵌解释器 + 安装器释放大量文件」的典型启发式误报。
-
-自证方式：核对 Release 正文里的 SHA-256；不放心就先用**便携版 zip**（不写注册表、不建快捷方式、不解包到 `%TEMP%`）。
-程序只读写自己的目录，联网只有「检查更新」一处（失败静默）。
-
-## 从源码运行 / 构建
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-.\.venv\Scripts\python -m hd2_audio_maker              # 运行
-.\.venv\Scripts\python -m hd2_audio_maker --selftest   # 自检（写 selftest.log）
-```
-
-构建发布包（需要 Wwise、PyInstaller、7-Zip 组件）：
-
-```powershell
-.\.venv\Scripts\python tools\build_installer.py   # dist\HD2AudioMaker-Setup-<ver>.exe
-.\.venv\Scripts\python tools\build_portable.py    # dist\HD2AudioMaker-portable-<ver>.zip
-.\.venv\Scripts\python tools\publish_index.py     # dist\update.json（在线更新清单）
-```
-
-开发记录与改动理由见仓库内 `DEVLOG.md`（不随发布包分发）。
+- 只能替换已有音频，不能新增游戏原本不存在的音源。
+- 音乐 / 视频 patch 体积较大（媒体内嵌，且任务音乐替换会同时写入全部引用包）。
+- 词表与分类映射随游戏大版本更新持续补充；未命名的少数新包暂留在「未分类」。
+- 首次启用线上对照表时需要能访问 OSS 地址；离线时自动回退随包内置 v3 词表。
+- 打包 mod 依赖本机安装的 Wwise 2025.1.x；不安装只影响打包，不影响搜索、试听与编辑。
+- 台词底稿由离线识别生成，个别句子可能有误；可用 `F2` 手改，或通过备注分享导出自己的标注。
 
 ## 致谢
 
-- [hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder) —— Wwise bank 解析与打包引擎（本项目的底座）
-- **b站up主 可児澪Official** —— 音乐场景对照表（79 条场景的来源）
-- 社区里的音频 ID / 武器 ID / bank 对照表作者们
-- 7-Zip、vgmstream 等开源组件（许可见 [NOTICE.md](NOTICE.md)）
+- [hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder) —— Wwise bank 解析与 patch 打包引擎
+- **b站 up 主 可児澪Official** —— 音乐场景对照表
+- 社区里的音频 ID、武器 ID、bank 对照表作者们
+- 7-Zip、vgmstream 等第三方组件作者（许可见 [NOTICE.md](NOTICE.md)）
 
-游戏音频版权归 Arrowhead Game Studios 所有；本项目只处理用户本机上的游戏文件，不附带任何游戏资源。
+《HELLDIVERS™ 2》及其全部音频、视频与游戏素材版权归 Arrowhead Game Studios / Sony Interactive Entertainment 所有。本项目是非官方粉丝工具，与上述公司无关联，也不附带任何游戏资源。
 
 ## 反馈
 
 - B 站：**火柴木Matchwood**
-- 内测反馈群：**625309645**
+- 反馈群：**625309645**
 - Issue：<https://github.com/nixiangshizhen/HD2-Audio-Maker/issues>
