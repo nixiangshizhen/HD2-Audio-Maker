@@ -77,7 +77,7 @@
   - 补全 8.0「湮灭之翼」空中支援飞行员「**秃鹫一号（Buzzard 1）**」中/英/日/葡四语各 151 条（共 **604 条**）逐条校对中文台词。
   - 补全 **5 个秃鹫非语音战略配备音效**（`Buzzard Napalm Barrage`、`Buzzard 200kg Bombing Run`、`Buzzard Nuke`、`Buzzard Heavy Strafing Run`、`Buzzard Carpet Shared (Smoke / Gas / 500kg)`）归入「音效 · 战略配备」。
   - 补齐《沙丘》联动武器及 8.0 机器人新单位的中文名与分类。
-- **任务音乐三阵营独立分类**：去除「音乐 · 任务音乐」中 4 个同源阵营容器造成的重复显示与 0 条空包，依据社区音乐资料拆分为 4 个独立分类：**虫族音乐（244）**、**机器人音乐（164）**、**光能者音乐（95）**、**通用 / 未标注（282）**。
+- **任务音乐三阵营独立分类**：去除「音乐 · 任务音乐」中 4 个同源阵营容器造成的重复显示与 0 条空包。依据 **Community Music Archive** 的 `Combat Cues` / `Extraction Cues` 对照表拆分，并以 **Dekr0/hd2_audio_db** 的机器人高难度战斗音乐标注交叉核对，形成 4 个独立分类：**虫族音乐（244）**、**机器人音乐（164）**、**光能者音乐（95）**、**通用 / 未标注（282）**。
 - **正式版界面与备注分享**：
   - 新增深色 / 浅色双态主题热切换（设置页顶部 84×42 太阳/月亮滑块开关，即时淡出预览、取消回滚、记住偏好）并重排设置页顶部区块。
   - 工具栏「语言」改为「音效分类」、「无语言（音效/音乐）」改为「音效及音乐」。
@@ -143,11 +143,12 @@
 - 打包 mod 依赖本机安装的 Wwise 2025.1.x；不安装只影响打包，不影响搜索、试听与编辑。
 - 台词底稿由离线识别生成，个别句子可能有误；可用 `F2` 手改，或通过备注分享导出自己的标注。
 
-## 致谢
+## 资料来源与致谢
 
-- [hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder) —— Wwise bank 解析与 patch 打包引擎
+- [hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder)（作者 Evie）—— Wwise bank 解析、patch 打包引擎，以及随包的 `friendlynames` bank 命名底表（MIT，详见 [NOTICE.md](NOTICE.md)）
 - **b站 up 主 可児澪Official** —— 音乐场景对照表
-- 社区里的音频 ID、武器 ID、bank 对照表作者们
+- **[Community Music Archive](https://docs.google.com/spreadsheets/d/1drg0VRwn1c247GwBOEgFBIJmBQxy2Ik-ZLuSjbWbK4o/edit)（表内署名：jay5657 及编辑 Jay、Hengilore、Free、DarthTaksil）** —— 任务音乐三阵营的 `Combat Cues` / `Extraction Cues` 对照表，以及 `Weapon ID` 武器部件标签；`Weapon ID` 表特别致谢 **Arcane**（原注：**Credit to Arcane for labelling**）
+- [Dekr0/hd2_audio_db](https://github.com/Dekr0/hd2_audio_db) —— 机器人高难度战斗音乐标注，用于任务音乐三阵营划分的交叉核对
 - 7-Zip、vgmstream 等第三方组件作者（许可见 [NOTICE.md](NOTICE.md)）
 
 《HELLDIVERS™ 2》及其全部音频、视频与游戏素材版权归 Arrowhead Game Studios / Sony Interactive Entertainment 所有。本项目是非官方粉丝工具，与上述公司无关联，也不附带任何游戏资源。
